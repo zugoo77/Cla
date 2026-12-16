@@ -93,8 +93,12 @@ nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero-stage{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;margin-inline:auto}
 .hero-arch{position:absolute;inset:6% 10% 0;border-radius:300px 300px var(--r) var(--r);background:var(--sage-soft);border:1px solid var(--line);overflow:hidden}
-.hero-arch .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-arch .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.hero-arch .media.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero-arch .credit{position:absolute;left:50%;bottom:14px;translate:-50% 0;background:rgba(252,249,242,.92);border-radius:999px;padding:4px 12px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brown-soft);font-weight:600;white-space:nowrap;z-index:2}
 .hero-arch .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.hero-arch .ph[hidden],[hidden]{display:none!important}
 .hero-arch .ph>span{display:block;width:46%}
 .hero-arch .ph svg{width:100%;color:var(--brown);animation:bob 5s ease-in-out infinite}
 .hero-arch .ph small{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brown-soft)}
@@ -131,7 +135,7 @@ nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
 .stage .animal{width:48%;color:var(--brown)}
 .stage .animal.pop{animation:pop .7s var(--ease)}
 @keyframes pop{0%{transform:scale(.6) rotate(-10deg);opacity:0}60%{transform:scale(1.08) rotate(3deg);opacity:1}100%{transform:none}}
-.stage img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadeIn .6s ease}
+.stage img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;animation:fadeIn .6s ease,kb 6s ease-out}
 @keyframes fadeIn{from{opacity:0}}
 .stage .tag{position:absolute;left:14px;bottom:14px;background:rgba(252,249,242,.92);border-radius:999px;padding:5px 12px;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brown-soft);font-weight:600}
 .stage .blob{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(2px);animation:drift 12s ease-in-out infinite}
@@ -172,8 +176,9 @@ legend{font-weight:600;margin-bottom:12px;padding:0}
 .card .art{aspect-ratio:4/5;background:var(--tint);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .card .art svg{width:50%;color:var(--brown);transition:transform .6s var(--ease)}
 .card:hover .art svg{transform:scale(1.12) rotate(-4deg)}
-.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .art small{position:absolute;bottom:10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-soft);background:rgba(252,249,242,.85);padding:3px 9px;border-radius:999px}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;transition:transform .6s var(--ease)}
+.card:hover .art img{transform:scale(1.06)}
+.card .art small{position:absolute;bottom:10px;left:8px;right:8px;text-align:center;line-height:1.35;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brown-soft);background:rgba(252,249,242,.95);padding:4px 9px;border-radius:10px}
 .card .body{padding:16px 18px 20px}
 .card h3{font-size:1.25rem}
 .card p{font-size:.9rem;color:var(--brown-soft);margin:4px 0 14px}
@@ -190,7 +195,12 @@ legend{font-weight:600;margin-bottom:12px;padding:0}
 .vid .ph .play::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--brown);animation:ring 2.4s ease-out infinite}
 @keyframes ring{to{transform:scale(1.6);opacity:0}}
 .vid .ph .play svg{width:22px;color:var(--brown);margin-left:4px}
-.src{font-size:.78rem;color:var(--brown-soft);margin-top:6px}
+.vid .show{position:absolute;inset:0;background:#fff}
+.vid .show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s}
+.vid .show img.on{opacity:1;animation:kb 5s ease-out}
+.vid .cap{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(63,45,34,.85);color:var(--cream);border-radius:12px;padding:8px 12px;font-size:.8rem;line-height:1.35;margin:0}
+.yt{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;color:var(--brown)}
+.credits{font-size:.84rem;color:var(--brown-soft);margin-top:22px}
 
 /* Set */
 .set{background:var(--sage-soft);overflow:hidden}
@@ -363,6 +373,7 @@ dialog.cart::backdrop{background:rgba(63,45,34,.45)}
     </div>
     <div class="hero-stage" aria-hidden="false">
       <div class="hero-arch" id="heroArch">
+        <span class="credit" id="heroCredit" hidden>Muster-Foto · Fremdquelle</span>
         <div class="ph" role="img" aria-label="Platzhalter: Produktfoto folgt"><span id="heroAnimal"></span><small>Produktfoto folgt</small></div>
       </div>
       <div class="floaty f1" aria-hidden="true" data-a="eule"></div>
@@ -429,6 +440,7 @@ dialog.cart::backdrop{background:rgba(63,45,34,.45)}
       <p class="lead" style="margin-top:14px">Platz für kurze Videos. In dieser Muster-Version kannst du unten in der „Muster-Werkstatt“ Video-Links einfügen.</p>
     </div>
     <div class="vids" id="vids"></div>
+    <p class="credits">Muster-Fotos: Produktbilder aus Amazon-Suchergebnissen (ähnliche Produkte anderer Anbieter), direkt verlinkt, Rechte bei den jeweiligen Anbietern. Nur zur internen Veranschaulichung – nicht für den echten Shop verwenden. <a class="yt" href="https://www.youtube.com/results?search_query=baby+kopfschutz+rucksack" target="_blank" rel="noopener noreferrer">Beispielvideos auf YouTube ansehen <span aria-hidden="true">↗</span><span class="sr">(öffnet in neuem Tab)</span></a></p>
   </div>
 </section>
 
@@ -527,7 +539,7 @@ dialog.cart::backdrop{background:rgba(63,45,34,.45)}
         <h3>Video hinzufügen</h3>
         <label for="vUrl">YouTube-Link oder direkter MP4-Link</label>
         <input type="url" id="vUrl" placeholder="https://www.youtube.com/watch?v=…" required>
-        <div class="row"><button class="btn btn-light" type="submit">Video einfügen</button><button class="btn btn-out" type="button" id="clearAll">Alles zurücksetzen</button></div>
+        <div class="row"><button class="btn btn-light" type="submit">Video einfügen</button><button class="btn btn-out" type="button" id="clearAll">Alle entfernen</button><button class="btn btn-out" type="button" id="restore">Muster-Fotos wiederherstellen</button></div>
         <ul class="mlist" id="vList" aria-label="Eingefügte Videos"></ul>
         <p class="note-small">Hinweis: Fremde Fotos und Videos sind urheberrechtlich geschützt. Hier nur zur eigenen Veranschaulichung nutzen – für den echten Shop brauchst du eigene oder lizenzierte Aufnahmen.</p>
       </form>
@@ -596,7 +608,18 @@ var live=$('#live');function say(t){live.textContent='';setTimeout(function(){li
 
 /* Muster-Medien (nur im Browser gespeichert) */
 var MKEY='snugglesprig-muster-medien';
-var M={photos:[],videos:[]};
+function A(id){return 'https://m.media-amazon.com/images/I/'+id+'._AC_SL800_.jpg';}
+var DEFAULT={photos:[
+ {url:A('71lZe6dKevL'),for:'alle',note:'Bienen-Modell, getragen'},
+ {url:A('71rOHs3-qwL'),for:'alle',note:'Bienen-Modell, getragen'},
+ {url:A('71MSk2lBzdL'),for:'alle',note:'Hirsch-Modell, getragen'},
+ {url:A('61ASoioQ8TL'),for:'drache',note:'ähnliches Drachen-Modell'},
+ {url:A('61cNi1gUKuL'),for:'schmetterling',note:'ähnliches Schmetterlings-Modell'},
+ {url:A('711uH2ciyxL'),for:'tiger',note:'gelbes Bienen-Modell, kein Tiger'},
+ {url:A('61tjBzDUmBL'),for:'eule',note:'türkises Hirsch-Modell, keine Eule'}
+],videos:[]};
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var M=clone(DEFAULT);
 try{var raw=localStorage.getItem(MKEY);if(raw){var p=JSON.parse(raw);if(p&&Array.isArray(p.photos)&&Array.isArray(p.videos))M=p;}}catch(e){}
 function saveM(){try{localStorage.setItem(MKEY,JSON.stringify(M));}catch(e){}}
 function okUrl(u){try{var x=new URL(u);return x.protocol==='https:'||x.protocol==='http:';}catch(e){return false;}}
@@ -615,12 +638,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classLi
 
 /* Hero */
 document.querySelectorAll('.floaty').forEach(function(f){f.innerHTML=ART[f.getAttribute('data-a')];});
+var heroTimer=null,vidTimer=null;
 function paintHero(){
   var arch=$('#heroArch'),g=generalPhotos();
-  var old=arch.querySelector('img.media');if(old)old.remove();
+  arch.querySelectorAll('img.media').forEach(function(x){x.remove();});clearInterval(heroTimer);
   var ph=arch.querySelector('.ph');
-  if(g.length){var im=document.createElement('img');im.className='media';im.alt='Muster-Foto (Fremdquelle, nur zur Veranschaulichung)';im.src=g[0].url;im.referrerPolicy='no-referrer';arch.appendChild(im);ph.hidden=true;}
-  else{ph.hidden=false;}
+  if(g.length){var ims=g.map(function(p,i){var im=document.createElement('img');im.className='media'+(i?'':' on');im.alt=i?'':'Muster-Foto (Fremdquelle, nur zur Veranschaulichung)';im.src=p.url;im.referrerPolicy='no-referrer';arch.insertBefore(im,ph);return im;});
+    ph.hidden=true;$('#heroCredit').hidden=false;
+    if(ims.length>1&&!RM){var k=0;heroTimer=setInterval(function(){ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');},4500);}}
+  else{ph.hidden=false;$('#heroCredit').hidden=true;}
 }
 $('#heroAnimal').innerHTML=ART.einhorn;
 // sanftes Mitbewegen der Tiere mit der Maus
@@ -640,7 +666,7 @@ function paintStage(anim){
   var d=by(cur),st=$('#stage'),a=$('#stageAnimal'),ps=photosFor(cur);
   st.style.setProperty('--tint',d.tint);
   var old=st.querySelector('img.photo');if(old)old.remove();
-  if(ps.length&&photoIdx>=0&&ps[photoIdx]){var im=document.createElement('img');im.className='photo';im.src=ps[photoIdx].url;im.alt='Muster-Foto '+d.name+' (Fremdquelle)';im.referrerPolicy='no-referrer';st.insertBefore(im,$('#stageTag'));$('#stageTag').textContent='Muster-Foto · Fremdquelle';a.hidden=true;}
+  if(ps.length&&photoIdx>=0&&ps[photoIdx]){var im=document.createElement('img');im.className='photo';im.src=ps[photoIdx].url;im.alt='Muster-Foto '+d.name+' (Fremdquelle)';im.referrerPolicy='no-referrer';st.insertBefore(im,$('#stageTag'));$('#stageTag').textContent='Muster · Fremdquelle'+(ps[photoIdx].note?' · '+ps[photoIdx].note:'');a.hidden=true;}
   else{a.hidden=false;a.innerHTML=ART[d.id];$('#stageTag').textContent='Illustration · Produktfoto folgt';if(anim&&!RM){a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop');}}
   st.setAttribute('aria-label','Gewähltes Design: '+d.name+'. '+(a.hidden?'Muster-Foto aus Fremdquelle.':'Platzhalter, Produktfoto folgt.'));
   $('#chosen').textContent=lbl(d);$('#bbName').textContent=lbl(d);
@@ -660,7 +686,7 @@ $('#qp').onclick=function(){if(qty<MAXQ){qty++;paintQty();say('Menge: '+qty);}el
 function paintCards(){
   var c=$('#cards');c.innerHTML='';
   D.forEach(function(d,i){var ps=photosFor(d.id);var el=document.createElement('article');el.className='card rv d'+Math.min(i,4);
-    el.innerHTML='<div class="art" style="--tint:'+d.tint+'">'+(ps.length?'<img src="'+esc(ps[0].url)+'" alt="Muster-Foto '+d.name+' (Fremdquelle)" referrerpolicy="no-referrer"><small>Muster · Fremdquelle</small>':ART[d.id]+'<small>Produktfoto folgt</small>')+'</div><div class="body"><h3>'+d.name+'</h3><p>Farbe: '+d.color+'</p><button type="button" data-pick="'+d.id+'" aria-label="'+lbl(d)+' auswählen">Auswählen</button></div>';
+    el.innerHTML='<div class="art" style="--tint:'+d.tint+'">'+(ps.length?'<img src="'+esc(ps[0].url)+'" alt="Muster-Foto '+d.name+' (Fremdquelle)" referrerpolicy="no-referrer"><small>Muster'+(ps[0].note?' · '+esc(ps[0].note):'')+'</small>':ART[d.id]+'<small>Produktfoto folgt</small>')+'</div><div class="body"><h3>'+d.name+'</h3><p>Farbe: '+d.color+'</p><button type="button" data-pick="'+d.id+'" aria-label="'+lbl(d)+' auswählen">Auswählen</button></div>';
     c.appendChild(el);});
   if(!RM)c.querySelectorAll('.card').forEach(function(el){
     el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';});
@@ -671,15 +697,17 @@ $('#cards').addEventListener('click',function(e){var b=e.target.closest('[data-p
 
 /* Videos */
 function paintVids(){
-  var v=$('#vids');v.innerHTML='';
+  var v=$('#vids');v.innerHTML='';clearInterval(vidTimer);var showBox=null;
   var list=M.videos.slice(0,6);
   var n=Math.max(3,list.length);
   for(var i=0;i<n;i++){var box=document.createElement('div');box.className='vid rv d'+(i%3+1);var it=list[i];
     if(it){var id=ytId(it.url);
       if(id)box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+esc(id)+'" title="Muster-Video '+(i+1)+' (Fremdquelle)" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
       else box.innerHTML='<video src="'+esc(it.url)+'" controls muted loop playsinline preload="metadata" aria-label="Muster-Video '+(i+1)+' (Fremdquelle)"></video>';}
-    else box.innerHTML='<div class="ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><strong>Video folgt</strong><span style="font-size:.88rem">Link in der Muster-Werkstatt einfügen</span></div>';
+    else if(i===list.length&&M.photos.length){box.innerHTML='<div class="show" role="img" aria-label="Bewegte Diashow aus Muster-Fotos, kein echtes Video">'+M.photos.map(function(p,j){return '<img src="'+esc(p.url)+'" alt="" referrerpolicy="no-referrer"'+(j?'':' class="on"')+'>';}).join('')+'</div><p class="cap">Diashow aus Muster-Fotos – kein echtes Video</p>';showBox=box;}
+    else box.innerHTML='<div class="ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span><strong>Video folgt</strong><span style="font-size:.88rem">YouTube- oder MP4-Link unten in der Muster-Werkstatt einfügen</span></div>';
     v.appendChild(box);}
+  if(showBox&&!RM){var im=showBox.querySelectorAll('img'),k=0;if(im.length>1)vidTimer=setInterval(function(){im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on');},3000);}
   observe(v.querySelectorAll('.rv'));
 }
 
@@ -725,6 +753,7 @@ function refreshAll(){paintHero();paintStage(false);paintCards();paintVids();pai
 $('#photoForm').addEventListener('submit',function(e){e.preventDefault();var u=$('#pUrl').value.trim();if(!okUrl(u)){say('Bitte einen gültigen Bild-Link einfügen.');$('#pUrl').focus();return;}M.photos.push({url:u,for:$('#pFor').value});saveM();$('#pUrl').value='';if($('#pFor').value===cur)photoIdx=photosFor(cur).length-1;refreshAll();say('Foto eingefügt.');});
 $('#videoForm').addEventListener('submit',function(e){e.preventDefault();var u=$('#vUrl').value.trim();if(!okUrl(u)){say('Bitte einen gültigen Video-Link einfügen.');$('#vUrl').focus();return;}M.videos.push({url:u});saveM();$('#vUrl').value='';refreshAll();say('Video eingefügt.');});
 document.addEventListener('click',function(e){var b=e.target.closest('.mlist [data-k]');if(!b)return;var arr=b.dataset.k==='p'?M.photos:M.videos;arr.splice(+b.dataset.i,1);saveM();photoIdx=-1;refreshAll();say('Entfernt.');});
+$('#restore').onclick=function(){M=clone(DEFAULT);saveM();photoIdx=photosFor(cur).length?0:-1;refreshAll();say('Muster-Fotos wiederhergestellt.');};
 $('#clearAll').onclick=function(){M={photos:[],videos:[]};saveM();photoIdx=-1;refreshAll();say('Alle Muster-Medien entfernt.');};
 
 /* Einblenden */
